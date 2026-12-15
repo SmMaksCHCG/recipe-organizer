@@ -1,0 +1,19 @@
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "5000"
+      DATABASE_PATH: /data/recipes.db
+      SECRET_KEY: course-kitchen
+    volumes:
+      - recipes_data:/data
+    networks:
+      - kitchen
+    restart: unless-stopped
+networks:
+  kitchen:
+volumes:
+  recipes_data:

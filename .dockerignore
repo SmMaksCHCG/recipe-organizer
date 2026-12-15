@@ -1,0 +1,7 @@
+__pycache__
+*.db
+logs
+dist
+.git
+test_config.json
+test.db
