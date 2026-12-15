@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="toolbar">
+  <form method="get">
+    <input name="q" value="{{ query }}" placeholder="{{ t('search') }}">
+  </form>
+  <a class="button solid" href="{{ url_for('recipe_new') }}">{{ t('new') }}</a>
+  <form method="post" action="{{ url_for('seed') }}"><button type="submit">{{ t('seed') }}</button></form>
+</div>
+{% if not recipes %}
+  <p class="note">{{ t('empty') }}</p>
+{% endif %}
+<section class="cards">
+  {% for recipe in recipes %}
+  <a class="card" href="{{ url_for('recipe_edit', recipe_id=recipe.id) }}">
+    <h2>{{ recipe.title }}</h2>
+    <p>{{ recipe.portions }} · {{ recipe.steps[:80] }}</p>
+  </a>
+  {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block body %}
+<p><a href="{{ url_for('recipes') }}">{{ t('back') }}</a></p>
+<h1>{{ recipe.title if recipe and recipe.title else t('new') }}</h1>
+{% if errors %}<div class="errors">{% for e in errors %}<div>{{ e }}</div>{% endfor %}</div>{% endif %}
+<form class="stack" method="post">
+  <label>{{ t('title') }}<input name="title" value="{{ recipe.title if recipe else '' }}"></label>
+  <label>{{ t('portions') }}<input name="portions" value="{{ recipe.portions if recipe else default_portions }}"></label>
+  <label>{{ t('steps') }}<textarea name="steps" rows="4">{{ recipe.steps if recipe else '' }}</textarea></label>
+  <div id="items">
+    {% for item in ingredients %}
+    <div class="row">
+      <input name="iname" value="{{ item.name }}" placeholder="Продукт">
+      <input name="iamount" value="{{ item.amount|plain }}" placeholder="Кол-во">
+      <select name="iunit">{% for unit in units %}<option {% if unit == item.unit %}selected{% endif %}>{{ unit }}</option>{% endfor %}</select>
+    </div>
+    {% endfor %}
+    <div class="row">
+      <input name="iname" placeholder="Продукт">
+      <input name="iamount" placeholder="Кол-во">
+      <select name="iunit">{% for unit in units %}<option>{{ unit }}</option>{% endfor %}</select>
+    </div>
+  </div>
+  <label>{{ t('legacy') }}
+    <input name="legacy" placeholder="Свекла 300 г, Лук 100 г">
+  </label>
+  <button type="button" onclick="addRow()">Ещё продукт</button>
+  <button class="solid" type="submit">{{ t('save') }}</button>
+</form>
+{% if recipe and recipe.id %}
+<form method="post" action="{{ url_for('recipe_delete', recipe_id=recipe.id) }}">
+  <button type="submit">{{ t('delete') }}</button>
+</form>
+{% endif %}
+<script>
+function addRow() {
+  const row = document.querySelector('#items .row').cloneNode(true);
+  row.querySelectorAll('input').forEach(el => el.value = '');
+  document.getElementById('items').appendChild(row);
+}
+</script>
+{% endblock %}

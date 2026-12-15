@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ t('docs') }}</h1>
+<p class="note">Страница собрана из описаний модулей библиотеки kitchenlib.</p>
+{% for module in modules %}
+<h2>kitchenlib.{{ module.name }}</h2>
+<pre class="report">{{ module.doc }}</pre>
+{% endfor %}
+<h2>Docker</h2>
+<pre class="report">docker compose up --build
+Сайт: http://127.0.0.1:5000
+База в томе, не в образе. Сейчас: {{ runtime.database }}, порт {{ runtime.port }}.</pre>
+<h2>{{ t('dist') }}</h2>
+<pre class="report">Файл Установщик.bat копирует программу в %LOCALAPPDATA%\Kitchen,
+ставит пакеты из requirements.txt и кладёт ярлык Kitchen на рабочий стол.
+Рядом лежит install.ps1. Кнопка «Сборка» отдаёт тот же набор zip-архивом.</pre>
+{% endblock %}

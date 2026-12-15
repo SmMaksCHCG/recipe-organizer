@@ -1,0 +1,12 @@
+<nav class="tools no-print">
+  <a href="{{ url_for('export_excel') }}">Excel</a>
+  <a href="{{ url_for('export_word') }}">Word</a>
+  <a href="{{ url_for('print_view') }}">{{ t('print') }}</a>
+  <a href="{{ url_for('export_json') }}">JSON</a>
+  <a href="{{ url_for('export_xml') }}">XML</a>
+  <a href="{{ url_for('export_pickle') }}">Pickle</a>
+  <a href="{{ url_for('journal') }}">{{ t('journal') }}</a>
+  <a href="{{ url_for('settings') }}">{{ t('settings') }}</a>
+  <a href="{{ url_for('docs') }}">{{ t('docs') }}</a>
+  <a href="{{ url_for('export_dist') }}">{{ t('dist') }}</a>
+</nav>

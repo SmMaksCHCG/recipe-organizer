@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="hero">
+  <div>
+    <h1>{{ t('hero') }}</h1>
+    <p class="lead">{{ t('lead') }}</p>
+    <p><a class="button solid" href="{{ url_for('register') }}">{{ t('open') }}</a></p>
+  </div>
+  <aside class="panel">
+    <p class="note">Борщ · 4 порции</p>
+    <p>Свекла 300 г, капуста 300 г, картофель 400 г</p>
+    <p class="note">Оливье · 6 порций</p>
+    <p>Картофель, морковь, яйцо, горошек</p>
+  </aside>
+</section>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ t('shop') }}</h1>
+<p class="note">Одинаковые продукты из всех рецептов уже сложены.</p>
+<table>
+  <tr><th>Продукт</th><th>Сколько</th></tr>
+  {% for row in rows %}
+  <tr><td>{{ row.name }}</td><td>{{ row.amount|plain }}{{ row.unit }}</td></tr>
+  {% else %}
+  <tr><td colspan="2">{{ t('empty') }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

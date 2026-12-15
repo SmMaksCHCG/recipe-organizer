@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ t('settings') }}</h1>
+<p class="note">{{ t('settings_note') }}</p>
+<form class="stack" method="post">
+  <label>{{ t('language') }}
+    <select name="language">
+      <option value="ru" {% if cfg.language == 'ru' %}selected{% endif %}>Русский</option>
+      <option value="en" {% if cfg.language == 'en' %}selected{% endif %}>English</option>
+    </select>
+  </label>
+  <label>{{ t('log_level') }}
+    <select name="log_level">
+      {% for level in levels %}
+      <option {% if level == cfg.log_level %}selected{% endif %}>{{ level }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>{{ t('default_portions') }}
+    <input name="portions" value="{{ cfg.portions }}">
+  </label>
+  <button class="solid" type="submit">{{ t('save') }}</button>
+</form>
+{% endblock %}

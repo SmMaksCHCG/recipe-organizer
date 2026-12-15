@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="no-print">
+  <button class="solid" type="button" onclick="window.print()">{{ t('print') }}</button>
+</div>
+<h1>{{ t('shop') }}</h1>
+<table>
+  <tr><th>{{ t('product') }}</th><th>{{ t('qty') }}</th></tr>
+  {% for row in rows %}
+  <tr><td>{{ row.name }}</td><td>{{ row.amount|plain }}{{ row.unit }}</td></tr>
+  {% else %}
+  <tr><td colspan="2">{{ t('empty') }}</td></tr>
+  {% endfor %}
+</table>
+{% for recipe in recipes %}
+<h2>{{ recipe.title }}</h2>
+<p>{{ recipe.portions }}</p>
+<ul>
+  {% for item in recipe.ingredients %}
+  <li>{{ item.name }} — {{ item.amount|plain }}{{ item.unit }}</li>
+  {% endfor %}
+</ul>
+<p>{{ recipe.steps }}</p>
+{% endfor %}
+<pre class="report">{{ report }}</pre>
+{% endblock %}

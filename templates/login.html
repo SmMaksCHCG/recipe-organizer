@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ t('login') }}</h1>
+{% if error %}<div class="errors">{{ error }}</div>{% endif %}
+<form class="stack" method="post">
+  <label>{{ t('email') }}<input name="email" value="{{ email }}" autocomplete="username"></label>
+  <label>{{ t('password') }}<input name="password" type="password" autocomplete="current-password"></label>
+  <button class="solid" type="submit">{{ t('login') }}</button>
+</form>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ t('register') }}</h1>
+{% if errors %}<div class="errors">{% for e in errors %}<div>{{ e }}</div>{% endfor %}</div>{% endif %}
+<form class="stack" method="post">
+  <label>{{ t('name') }}<input name="name" value="{{ name }}"></label>
+  <label>{{ t('email') }}<input name="email" value="{{ email }}"></label>
+  <label>{{ t('password') }}<input name="password" type="password"></label>
+  <button class="solid" type="submit">{{ t('register') }}</button>
+</form>
+{% endblock %}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ t('brand') }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="{{ url_for('index') }}">{{ t('brand') }}</a>
+      <span class="tag">{{ t('tag') }}</span>
+      <nav class="nav">
+        {% if session.user_id %}
+          <a href="{{ url_for('recipes') }}">{{ t('recipes') }}</a>
+          <a href="{{ url_for('shop') }}">{{ t('shop') }}</a>
+          <a href="{{ url_for('logout') }}">{{ t('logout') }}</a>
+        {% else %}
+          <a href="{{ url_for('login') }}">{{ t('login') }}</a>
+          <a class="button solid" href="{{ url_for('register') }}">{{ t('register') }}</a>
+        {% endif %}
+        <a href="{{ url_for('set_lang', code='en' if lang == 'ru' else 'ru') }}">{{ t('lang') }}</a>
+      </nav>
+    </header>
+    {% if session.user_id %}{% include "tools.html" %}{% endif %}
+    {% block body %}{% endblock %}
+  </div>
+</body>
+</html>
